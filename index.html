@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Note For You — 2026/11/29</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0b0713;
+      --bg-mid: #160d26;
+      --card-bg: rgba(25, 16, 44, 0.82);
+      --card-border: rgba(255, 214, 153, 0.22);
+      --gold: #ffd28a;
+      --gold-soft: #ffe8c2;
+      --rose: #ff7aa2;
+      --violet: #b68cff;
+      --text-main: #f8f5ff;
+      --text-muted: #c7bddb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+      background: radial-gradient(circle at 20% 10%, #261442 0%, var(--bg-mid) 45%, var(--bg-dark) 100%);
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.7;
+    }
+
+    /* Ambient floating background layer */
+    .sky-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-item {
+      position: absolute;
+      bottom: -90px;
+      font-size: var(--size, 1.8rem);
+      opacity: 0;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+      animation: riseAndSway var(--dur, 14s) linear var(--delay, 0s) infinite;
+    }
+
+    @keyframes riseAndSway {
+      0% {
+        transform: translateY(0) translateX(0) rotate(var(--rot-start, -6deg));
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--max-op, 0.85);
+      }
+      50% {
+        transform: translateY(-55vh) translateX(var(--sway, 24px)) rotate(var(--rot-end, 8deg));
+      }
+      88% {
+        opacity: var(--max-op, 0.85);
+      }
+      100% {
+        transform: translateY(-115vh) translateX(calc(var(--sway, 24px) * -0.5)) rotate(var(--rot-start, -6deg));
+        opacity: 0;
+      }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 24px rgba(255, 210, 138, 0.16), 0 0 48px rgba(255, 122, 162, 0.1);
+      }
+      50% {
+        box-shadow: 0 0 34px rgba(255, 210, 138, 0.28), 0 0 64px rgba(255, 182, 122, 0.18);
+      }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-4deg) scale(1); }
+      50% { transform: rotate(5deg) scale(1.08); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 42px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      padding: 32px 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+      animation: gentleFloat 7s ease-in-out infinite;
+    }
+
+    .card:nth-child(even) {
+      animation-delay: -3.5s;
+    }
+
+    /* Welcome Hero */
+    .welcome-card {
+      text-align: center;
+      padding: 40px 26px;
+      border-color: rgba(255, 210, 138, 0.35);
+      animation: gentleFloat 7s ease-in-out infinite, pulseGlow 5s ease-in-out infinite;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 210, 138, 0.12);
+      border: 1px solid rgba(255, 210, 138, 0.35);
+      color: var(--gold-soft);
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+    }
+
+    .signature-frame {
+      width: 230px;
+      max-width: 100%;
+      margin: 0 auto 22px;
+      padding: 14px 20px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #fffdf9, #f7efe2);
+      border: 1.5px solid rgba(255, 210, 138, 0.75);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 24px rgba(255, 210, 138, 0.25);
+    }
+
+    .signature-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .top-label {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    h1.hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      font-weight: 700;
+      color: var(--gold-soft);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .custom-line {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.22rem, 3.5vw, 1.52rem);
+      color: #ffdfaa;
+      max-width: 600px;
+      margin: 0 auto 22px;
+      line-height: 1.5;
+    }
+
+    .emoji-strip {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      font-size: 1.55rem;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .emoji-strip span {
+      display: inline-block;
+      animation: wiggle 2.8s ease-in-out infinite;
+    }
+
+    .emoji-strip span:nth-child(2) { animation-delay: 0.3s; }
+    .emoji-strip span:nth-child(3) { animation-delay: 0.6s; }
+    .emoji-strip span:nth-child(4) { animation-delay: 0.9s; }
+    .emoji-strip span:nth-child(5) { animation-delay: 1.2s; }
+    .emoji-strip span:nth-child(6) { animation-delay: 1.5s; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ffd28a, #ff96b4);
+      color: #190d29;
+      box-shadow: 0 8px 24px rgba(255, 150, 180, 0.32);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    h2.section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.6rem, 4vw, 2.1rem);
+      color: var(--gold-soft);
+      margin-bottom: 12px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Interactive Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .mini-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 210, 138, 0.18);
+      border-radius: 18px;
+      padding: 18px;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 210, 138, 0.5);
+      background: rgba(255, 210, 138, 0.07);
+    }
+
+    .mini-card .badge {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .mini-card .reveal {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+      color: var(--gold-soft);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .mini-card.open .reveal {
+      display: block;
+    }
+
+    /* Smile Meter */
+    .meter-box {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #ff96b4;
+      cursor: pointer;
+    }
+
+    .meter-readout {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    /* Runaway No button arena */
+    .arena {
+      position: relative;
+      min-height: 150px;
+      margin-top: 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(255, 210, 138, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    #noBtn {
+      position: relative;
+      transition: left 0.18s ease, top 0.18s ease, transform 0.18s ease;
+    }
+
+    .arena-message {
+      margin-top: 12px;
+      min-height: 28px;
+      color: #ffb8ce;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    /* Keepsake / Sinhala Note */
+    .keepsake-card {
+      border-color: rgba(255, 210, 138, 0.4);
+      background: linear-gradient(165deg, rgba(35, 21, 58, 0.9), rgba(20, 12, 36, 0.92));
+    }
+
+    .sinhala-heading {
+      font-family: 'Noto Sans Sinhala', sans-serif;
+      font-size: clamp(1.35rem, 3.6vw, 1.7rem);
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .sinhala-note {
+      font-family: 'Noto Sans Sinhala', sans-serif;
+      font-size: 1.02rem;
+      line-height: 1.95;
+      color: #f9f3ff;
+      white-space: pre-line;
+    }
+
+    /* Closing Wrap-up */
+    .closing-card {
+      text-align: center;
+      border-style: dashed;
+      border-color: rgba(255, 210, 138, 0.35);
+      background: rgba(18, 11, 32, 0.75);
+      animation: none;
+    }
+
+    .closing-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .closing-text {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 540px;
+      margin: 0 auto 14px;
+    }
+
+    .closing-emojis {
+      font-size: 1.4rem;
+      letter-spacing: 6px;
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 24px 18px;
+        border-radius: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Balloons, Gifts & Celebration Accents -->
+  <div class="sky-decor" id="skyDecor" aria-hidden="true"></div>
+
+  <main class="container">
+    <!-- Welcome Card -->
+    <section class="card welcome-card" id="top">
+      <div class="date-pill">🗓️ 2026/11/29 ✨</div>
+
+      <div class="signature-frame" title="Sandeepa Signature">
+        <svg class="signature-svg" viewBox="0 0 320 125" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M118 22C118 11 106 8 100 16C93 26 98 44 106 62C114 80 116 98 104 108C96 114 84 110 82 99C80 87 95 76 112 72C126 69 135 58 131 48C127 39 112 42 104 53C95 65 86 78 72 82"
+            stroke="#1b3fa8"
+            stroke-width="4.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M126 67C131 61 139 62 141 68C143 74 136 80 130 78C125 76 126 68 133 65C138 63 142 68 144 74C146 78 150 75 153 69C156 63 161 64 163 70C165 76 171 75 176 66C181 56 187 38 190 29C186 45 182 65 185 74C188 80 195 75 200 68C204 63 210 64 212 70C214 76 221 75 226 67C230 61 236 62 238 68C240 74 247 73 253 65"
+            stroke="#1b3fa8"
+            stroke-width="3.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M62 103C118 93 192 86 272 88"
+            stroke="#1b3fa8"
+            stroke-width="3.2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+
+      <p class="top-label">A Special Note For You</p>
+      <h1 class="hero-title">Happy Birthday, Manika</h1>
+      <p class="custom-line">
+        She was the sun in my life while i was just the ice in her eyes. She kept on shinning and I kept
+      </p>
+
+      <div class="emoji-strip">
+        <span>🎈</span>
+        <span>🎁</span>
+        <span>🎂</span>
+        <span>✨</span>
+        <span>💖</span>
+        <span>🎉</span>
+      </div>
+
+      <a href="#surprises" class="btn btn-primary">Open Your Little Surprises 🎁</a>
+    </section>
+
+    <!-- Interactive Surprise Cards -->
+    <section class="card" id="surprises">
+      <h2 class="section-title">Tap a Little Surprise 🎈✨</h2>
+      <p class="muted">Every card holds a small thought made for today, 2026/11/29.</p>
+
+      <div class="cards-grid">
+        <div class="mini-card" onclick="this.classList.toggle('open')">
+          <span class="badge">🎁</span>
+          <strong>Surprise 01</strong>
+          <div class="reveal">Wishing you warm smiles, calm days, and bright moments ahead. 🌟🎈</div>
+        </div>
+
+        <div class="mini-card" onclick="this.classList.toggle('open')">
+          <span class="badge">🎈</span>
+          <strong>Surprise 02</strong>
+          <div class="reveal">May today bring gentle joy and every little wish closer to you. 🎂✨</div>
+        </div>
+
+        <div class="mini-card" onclick="this.classList.toggle('open')">
+          <span class="badge">🎉</span>
+          <strong>Surprise 03</strong>
+          <div class="reveal">Here is to a day filled with light, peace, and happiness. 💖🎁</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smile Meter -->
+    <section class="card">
+      <h2 class="section-title">Birthday Smile Meter 😊🎈</h2>
+      <p class="muted">Slide to set how much today is making you smile.</p>
+
+      <div class="meter-box">
+        <input type="range" id="smileRange" min="0" max="100" value="85" oninput="updateSmile(this.value)" />
+        <div class="meter-readout">
+          <span id="smileText">85% — Bright &amp; Happy ✨</span>
+          <span id="smileEmoji">😄🎉</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Playful Runaway Button -->
+    <section class="card">
+      <h2 class="section-title">One Quick Question 🎁</h2>
+      <p class="muted">Are you ready to read the little note waiting below? ✨</p>
+
+      <div class="arena" id="arena">
+        <button type="button" class="btn btn-primary" onclick="sayYes()">Yes, show me 💖</button>
+        <button type="button" class="btn btn-secondary" id="noBtn" onmouseover="moveNo()" ontouchstart="moveNo()">No 😅</button>
+      </div>
+      <div class="arena-message" id="arenaMsg"></div>
+    </section>
+
+    <!-- Keepsake & Custom Sinhala Message -->
+    <section class="card keepsake-card" id="note">
+      <div class="date-pill">📅 2026/11/29 🎈🎁</div>
+      <h2 class="sinhala-heading">මගෙන් පොඩි වචන ටිකක් ✨💖</h2>
+      <p class="sinhala-note">Happy birthday sudu.. 🎂🎈
+ඉතින් පොඩිම පොඩි වෙනස්ම විදිහේ gift එකක් දෙන්න හිතුන gift එකක් නෙවේ supprise එකක්. 🎁✨ ඉතින් මගේ හොදම හමුවීම වුණ ඔයාව මෙ ටික කාලේ ම්න් ආදරෙන් බලාගත්ත කියලා හිතනවා. නොදැන හරි දැනගෙන හරි මෙ කොල්ලගෙන් එක එක වැරදි වෙන්න ඇති. ඒවට ඔය ගොඩක් දුක් වෙන්නත් ඇති. ඉතින් මට ඒවාට සමාව දෙනවද ? ම්න් දන්නවා ඔය මට ආදලෙයි කියල. ඉතිම් ඉස්සරහට මොනවා වේවිද දන්නේ නෑ. එත් හැමදාම මගෙන් ඔයාට හම්බුනා තැන එහෙම්මමයි. මන් කියපු දේවල් අමතක කරන්න එපා. අර කියපු බණ කතා. ඒවා දැන් බණ වගේ දැනුනට සමහර ඒවා දැනේවි ඇත්ත තම මං කිව්වේ කියලා. ඉතින් ගොඩක් දේවල් දැන් කියන්නේ නෑ මන්. මේක චුටි   දෙයක් විතරයි. හැබැයි ඔයා මගෙන් මව මතක් වෙන්න ලග තියාගන්න දෙයක් ඉල්ලනවද? ම්න් හිතනවා ඉල්ලයි කියලා හොදේ. දැනට නැවතින්නම්. අදලෙයි වස්තු. උම්මාහ්. Happy birthday!! 🎉💖🎈</p>
+    </section>
+
+    <!-- Gentle Closing / Wrap-up -->
+    <footer class="card closing-card">
+      <div class="closing-tag">✨ End of This Little Page ✨</div>
+      <p class="closing-text">
+        That is all for right now—just a small birthday memory for 2026/11/29. You can close this page whenever you are ready.
+      </p>
+      <div class="closing-emojis">🎈 🎁 🌟 🕊️ ✨</div>
+    </footer>
+  </main>
+
+  <script>
+    // Populate floating balloons, gift boxes, and festive accents
+    (function populateSky() {
+      const decor = document.getElementById('skyDecor');
+      const items = [
+        { icon: '🎈', size: '2.1rem', dur: '15s', delay: '0s', sway: '28px', op: '0.88' },
+        { icon: '🎁', size: '1.85rem', dur: '17s', delay: '2s', sway: '-26px', op: '0.85' },
+        { icon: '🎈', size: '2.3rem', dur: '16s', delay: '4s', sway: '22px', op: '0.85' },
+        { icon: '✨', size: '1.45rem', dur: '13s', delay: '1.5s', sway: '-18px', op: '0.8' },
+        { icon: '🎁', size: '1.75rem', dur: '18s', delay: '6s', sway: '30px', op: '0.82' },
+        { icon: '🎈', size: '1.95rem', dur: '14s', delay: '8s', sway: '-24px', op: '0.86' },
+        { icon: '💖', size: '1.5rem', dur: '15s', delay: '5s', sway: '20px', op: '0.8' },
+        { icon: '🎉', size: '1.65rem', dur: '16s', delay: '9.5s', sway: '-28px', op: '0.82' }
+      ];
+
+      items.forEach((item, idx) => {
+        const el = document.createElement('div');
+        el.className = 'floating-item';
+        el.textContent = item.icon;
+        el.style.left = `${((idx * 13) + 6) % 92}%`;
+        el.style.setProperty('--size', item.size);
+        el.style.setProperty('--dur', item.dur);
+        el.style.setProperty('--delay', item.delay);
+        el.style.setProperty('--sway', item.sway);
+        el.style.setProperty('--max-op', item.op);
+        el.style.setProperty('--rot-start', idx % 2 === 0 ? '-7deg' : '7deg');
+        el.style.setProperty('--rot-end', idx % 2 === 0 ? '8deg' : '-8deg');
+        decor.appendChild(el);
+      });
+    })();
+
+    function updateSmile(val) {
+      const n = Number(val);
+      const textEl = document.getElementById('smileText');
+      const emojiEl = document.getElementById('smileEmoji');
+
+      if (n < 30) {
+        textEl.textContent = `${n}% — Gentle & Quiet`;
+        emojiEl.textContent = '🙂🎈';
+      } else if (n < 70) {
+        textEl.textContent = `${n}% — Warm & Smiling`;
+        emojiEl.textContent = '😊🎁';
+      } else if (n < 95) {
+        textEl.textContent = `${n}% — Bright & Happy`;
+        emojiEl.textContent = '😄🎉';
+      } else {
+        textEl.textContent = `${n}% — Full Birthday Glow`;
+        emojiEl.textContent = '🥳🎈🎁✨';
+      }
+    }
+
+    function moveNo() {
+      const arena = document.getElementById('arena');
+      const btn = document.getElementById('noBtn');
+      const maxX = Math.max(20, arena.clientWidth - btn.offsetWidth - 24);
+      const maxY = Math.max(20, arena.clientHeight - btn.offsetHeight - 24);
+      const randX = Math.floor(Math.random() * maxX);
+      const randY = Math.floor(Math.random() * maxY);
+
+      btn.style.position = 'absolute';
+      btn.style.left = `${randX}px`;
+      btn.style.top = `${randY}px`;
+      document.getElementById('arenaMsg').textContent = 'That button keeps floating away like a balloon! 🎈😄';
+    }
+
+    function sayYes() {
+      document.getElementById('arenaMsg').textContent = 'Scroll right down to read the note! 💖✨';
+      document.getElementById('note').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
